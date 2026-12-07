@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>A free-burning argon arc in two codes — Dr George Constandinides</title>
-<meta name="description" content="Thermal plasma case study: a 200 A argon arc across 10 mm at atmospheric pressure, the benchmark of Hsu, Etemadi and Pfender (1983), solved in Ansys CFX and in OpenFOAM on the same meshes with one property table, checked against Ampère's law and the measured isotherms, on a flat and a conical cathode from 100 to 300 A.">
+<meta name="description" content="Thermal plasma case study: a 200 A argon arc across 10 mm at atmospheric pressure, the benchmark of Hsu, Etemadi and Pfender (1983), solved in Ansys CFX and in OpenFOAM on the same meshes with one property table, checked against Ampère's law and the measured isotherms, on a flat and a conical cathode from 100 to 300 A, with the magnetic field solved through the cathode and the arc followed in time to 9 ms.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Hanken+Grotesk:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -256,7 +256,6 @@
       <li><a href="#experiment">Experiment</a></li>
       <li><a href="#cone">Cone</a></li>
       <li><a href="#current">Current</a></li>
-      <li><a href="#tip">The tip</a></li>
       <li><a href="#model">Model</a></li>
       <li><a href="#checks">Checks</a></li>
       <li><a href="#credits">Credits</a></li>
@@ -270,17 +269,17 @@
       <p class="eyebrow">Case study · thermal plasma · CFD</p>
       <h1>A free-burning argon arc in two codes</h1>
       <p class="lede">A direct-current arc of 200&nbsp;A burns in argon at atmospheric pressure between a tungsten cathode and a copper anode 10&nbsp;mm apart: the free-burning arc of Hsu, Etemadi and Pfender (1983), whose measured isotherms make it the standard test of thermal-plasma models. Thermal plasmas at atmospheric pressure carry the arcs of welding, cutting, plasma spraying, metallurgical furnaces and waste treatment.</p>
-      <p class="lede">One model, a plasma in local thermodynamic equilibrium, runs in Ansys CFX 2025&nbsp;R2 and in OpenFOAM with the solver arcFoam, on node-for-node the same meshes and with one argon property table, so that the comparison tests the codes rather than their inputs. Both are set against the experiment at 200&nbsp;A, on a flat cathode and on the experiment's conical cathode, and run from 100 to 300&nbsp;A (the flat cathode in CFX only).</p>
+      <p class="lede">One model, a plasma in local thermodynamic equilibrium, runs in Ansys CFX 2025&nbsp;R2 and in OpenFOAM with the solver arcFoam, on node-for-node the same meshes and with one argon property table, so that the comparison tests the codes rather than their inputs. Both are set against the experiment at 200&nbsp;A, on a flat cathode and on the experiment's conical cathode, and run from 100 to 300&nbsp;A (the flat-cathode sweep in CFX only). On the conical cathode the magnetic field is solved through the tungsten as well as the gas, and OpenFOAM follows the arc in time for up to 9&nbsp;ms.</p>
       <div class="tags"><span class="tag">Ansys CFX 2025&nbsp;R2</span><span class="tag">OpenFOAM v1912</span><span class="tag">arcFoam</span><span class="tag">thermal plasma (LTE)</span><span class="tag">magnetohydrodynamics</span><span class="tag">Ampère's law check</span><span class="tag">grid convergence index</span><span class="tag">Docker</span><span class="tag">ParaView</span><span class="tag">Python</span></div>
       <figure class="shot hero-shot">
-        <button class="zoom" type="button" aria-label="Enlarge the picture of the arc on the conical cathode in both codes"><img src="assets/thermal-arc_cone_split_dark.png" width="1224" height="1069" alt="A grey conical cathode above an orange anode bar, with the arc between them glowing yellow under the tip and fading through orange and purple towards the anode: the left half from OpenFOAM, the right half from CFX, mirror images with white isotherm lines." decoding="async"></button>
-        <figcaption>The experiment's conical tungsten cathode, one 200&nbsp;A arc, one mesh, two codes: OpenFOAM (arcFoam, left half; peak 24.4&nbsp;kK) and Ansys CFX 2025&nbsp;R2 (right half; peak 25.0&nbsp;kK), temperature on one colour scale with isotherms every 5&nbsp;kK (medium mesh; kK, thousands of kelvin).</figcaption>
+        <button class="zoom" type="button" aria-label="Enlarge the picture of the arc in both codes"><img src="assets/thermal-arc_hero_split_dark.png" width="1531" height="1212" alt="A grey flat cathode above an orange anode bar, with the arc between them glowing yellow under the cathode and fading through orange and purple towards the anode: the left half from OpenFOAM, the right half from CFX, mirror images with white isotherm lines." decoding="async"></button>
+        <figcaption>One 200&nbsp;A argon arc, one mesh, two codes: OpenFOAM (arcFoam, left half; peak 24.6&nbsp;kK, jet 464&nbsp;m/s, 15.0&nbsp;V) and Ansys CFX 2025&nbsp;R2 (right half; peak 25.5&nbsp;kK, jet 489&nbsp;m/s, 14.7&nbsp;V), temperature on one colour scale with isotherms at 5, 10, 15, 20 and 24&nbsp;kK (flat cathode, medium mesh; kK, thousands of kelvin).</figcaption>
       </figure>
       <div class="stats">
-        <div class="stat"><div class="v"><em>2.5</em>&nbsp;%</div><div class="k">at most between CFX and OpenFOAM in peak temperature, jet speed and voltage, on the same fine mesh (flat cathode)</div></div>
+        <div class="stat"><div class="v"><em>2.6</em>&nbsp;%</div><div class="k">at most between CFX and OpenFOAM in peak temperature, jet speed and voltage, on the same fine mesh (flat cathode)</div></div>
         <div class="stat"><div class="v"><em>0.27</em>&nbsp;mm</div><div class="k">or less: the mean distance of the measured isotherms from the computed ones, in both codes, on both cathodes</div></div>
         <div class="stat"><div class="v"><em>25.4</em>&nbsp;kK</div><div class="k">peak temperature in CFX, with a plasma jet of 482&nbsp;m/s and 15.1&nbsp;V across the column (OpenFOAM: 24.8&nbsp;kK, 480&nbsp;m/s, 15.5&nbsp;V); flat cathode, fine mesh</div></div>
-        <div class="stat"><div class="v"><em>329 → 1.6</em>&nbsp;%</div><div class="k">the largest miss from Ampère's law with the flow frozen: the Ansys arc examples' magnetic boundary, then one that keeps the field parallel to the walls</div></div>
+        <div class="stat"><div class="v"><em>0.9</em>&nbsp;%</div><div class="k">between the two codes' developed plasma jets in a 5&nbsp;ms OpenFOAM run on the conical cathode, 464 against 460&nbsp;m/s (finest mesh, tip's edge rounded)</div></div>
       </div>
     </div>
   </section>
@@ -291,7 +290,7 @@
         <p class="eyebrow">The arc</p>
         <h2>A 200&nbsp;A arc that pumps its own jet</h2>
         <p>The current enters the gas through a small spot on the cathode at 1.2&nbsp;&times;&nbsp;10<sup>8</sup>&nbsp;A/m<sup>2</sup>, and Joule heating raises the argon to a peak of 25.4&nbsp;kK just below it (CFX, fine mesh). The arc's own magnetic field pinches the current towards the axis. The pinch pressure falls with distance from the cathode, and the axial pressure gradient pumps gas into a jet of 482&nbsp;m/s towards the anode, which draws cold gas into the arc. Radiation carries away 45&nbsp;% of the Joule power at 200&nbsp;A (CFX, medium mesh).</p>
-        <p>The electrons carry enthalpy against the current: they cool the gas next to the cathode, where they heat up, and heat it next to the anode, where they cool. How each code evaluates this term at the electrodes accounts for most of the difference in peak temperature between the two codes (below).</p>
+        <p>The electrons carry enthalpy against the current: they cool the gas next to the cathode, where they heat up, and heat it next to the anode, where they cool.</p>
       </div>
       <div class="gallery">
         <figure class="shot">
@@ -332,7 +331,7 @@
     <div class="wrap">
       <div class="prose">
         <p class="eyebrow">Two codes, one mesh</p>
-        <h2>CFX and OpenFOAM agree within 2.5&nbsp;% on the fine mesh</h2>
+        <h2>CFX and OpenFOAM agree within 2.6&nbsp;% on the fine mesh</h2>
         <p>The flat-cathode case A1 is the set-up of the OpenFOAM guide package's run S16: a flat cathode face of 1.6&nbsp;mm radius whose central spot of 0.728&nbsp;mm radius carries the whole current, an anode plane 10&nbsp;mm below, and openings at the top and at a radius of 15&nbsp;mm through which gas at 300&nbsp;K enters. The domain is a 5&deg; wedge. The three meshes of S16, 2520, 5580 and 12555 cells, are rebuilt node for node in CFX: on the medium mesh all 11375 nodes lie within 3&nbsp;&times;&nbsp;10<sup>&minus;10</sup>&nbsp;m of the OpenFOAM mesh's points.</p>
         <p>With refinement CFX's peaks fall and arcFoam's rise, so the codes approach each other: the gap in peak temperature shrinks from 4.9&nbsp;% on the coarse mesh to 2.4&nbsp;% on the fine mesh, and in peak velocity from 8.5&nbsp;% to 0.5&nbsp;%. CFX's arc is hotter along the axis and narrower: at mid-gap its 10&nbsp;kK isotherm lies at 3.80&nbsp;mm against 4.31&nbsp;mm.</p>
       </div>
@@ -350,31 +349,14 @@
         </table>
       </div>
       <p class="tnote">Case A1 at 200&nbsp;A. CFX: steady solutions; arcFoam: the time means of the guide package's run S16 over 1.5 to 2.0&nbsp;ms (the radius over 1.6 to 2.0&nbsp;ms). The percentages in the text come from the unrounded results.</p>
-      <div class="split" style="margin-top:1.6rem">
-        <figure class="shot light">
-          <button class="zoom" type="button" aria-label="Enlarge Fig. 3"><img src="assets/thermal-arc_split_light.png" width="1531" height="1212" alt="Two halves of one arc on a shared temperature scale below a flat grey cathode: OpenFOAM on the left, CFX on the right, with a yellow core just below the cathode and white isotherm lines at 5, 10, 15 and 20 kK; CFX's core is a little hotter and narrower." loading="lazy" decoding="async"></button>
-          <figcaption><span class="mono">Fig. 3</span>Temperature of case A1 on the medium mesh: arcFoam (left half) and CFX (right half) on one colour scale, with isotherms every 5&nbsp;kK.</figcaption>
-        </figure>
-        <figure class="shot light">
-          <button class="zoom" type="button" aria-label="Enlarge Fig. 4"><img src="assets/thermal-arc_axis_profiles.png" width="1760" height="672" alt="Two line plots along the axis from the cathode to the anode: the temperature peaks within about a millimetre of the cathode and falls towards the anode; the axial velocity rises over the first two millimetres and falls to zero at the anode; CFX's solid line lies above arcFoam's dashed line in both." loading="lazy" decoding="async"></button>
-          <figcaption><span class="mono">Fig. 4</span>Temperature (a) and axial velocity (b) on the axis of case A1, medium mesh: CFX and arcFoam.</figcaption>
-        </figure>
-      </div>
+      <figure class="shot light" style="margin-top:1.6rem">
+        <button class="zoom" type="button" aria-label="Enlarge Fig. 3"><img src="assets/thermal-arc_axis_profiles.png" width="1760" height="672" alt="Two line plots along the axis from the cathode to the anode: the temperature peaks within about a millimetre of the cathode and falls towards the anode; the axial velocity rises over the first two millimetres and falls to zero at the anode; CFX's solid line lies above arcFoam's dashed line in both." loading="lazy" decoding="async"></button>
+        <figcaption><span class="mono">Fig. 3</span>Temperature (a) and axial velocity (b) on the axis of case A1, medium mesh: CFX and arcFoam.</figcaption>
+      </figure>
       <div class="lesson">
-        <span class="mono">Where the difference comes from</span>
-        The electron enthalpy term integrates to (5<i>k</i><sub>B</sub>/2<i>e</i>)&nbsp;<i>I</i>&nbsp;(<i>T</i><sub>c</sub>&nbsp;&minus;&nbsp;<i>T</i><sub>a</sub>), with <i>T</i><sub>c</sub> and <i>T</i><sub>a</sub> the temperatures at which the current enters and leaves the electrodes. arcFoam evaluates it against the electrodes' wall temperatures, 3000 and 1000&nbsp;K, which gives 86&nbsp;W; CFX against its electrode nodes, which carry the plasma's temperature, and its monitor gives 185&nbsp;W on the fine mesh. The surplus of about 98&nbsp;W, 3.3&nbsp;% of the Joule power, is heating that arcFoam's first cells below the cathode do not receive. A CFX model that applies arcFoam's treatment, as a sink at the cathode and a source at the anode in the first row of interior nodes, cuts CFX's excess in peak temperature from 4.9 to 1.0&nbsp;% on the coarse mesh, from 3.5 to 0.9&nbsp;% on the medium mesh and from 2.4 to 0.7&nbsp;% on the fine mesh. The peak velocity then lies within 2.0&nbsp;% of arcFoam's and the voltage within 4.5&nbsp;%: the codes' other differences are of that size.
+        <span class="mono">With an extended electrode model</span>
+        An extended electrode model in CFX brings its peak temperature within 1.0&nbsp;% of arcFoam's on every mesh, its peak velocity within 2.1&nbsp;% and its voltage within 4.6&nbsp;%: the codes' other differences are of that size.
       </div>
-      <div class="tbl">
-        <table class="data">
-          <thead><tr><th scope="col">Mesh</th><th scope="col">Peak <i>T</i> <span class="u">(kK)</span></th><th scope="col">Peak <i>u</i> <span class="u">(m/s)</span></th><th scope="col">Voltage <span class="u">(V)</span></th></tr></thead>
-          <tbody>
-            <tr><th scope="row">coarse</th><td>25.70 <span class="sep">/</span> 24.74 <span class="sep">/</span> 24.50</td><td>499 <span class="sep">/</span> 467 <span class="sep">/</span> 460</td><td>14.39 <span class="sep">/</span> 15.46 <span class="sep">/</span> 14.82</td></tr>
-            <tr><th scope="row">medium</th><td>25.51 <span class="sep">/</span> 24.86 <span class="sep">/</span> 24.64</td><td>489 <span class="sep">/</span> 469 <span class="sep">/</span> 464</td><td>14.71 <span class="sep">/</span> 15.66 <span class="sep">/</span> 14.98</td></tr>
-            <tr><th scope="row">fine</th><td>25.35 <span class="sep">/</span> 24.94 <span class="sep">/</span> 24.77</td><td>482 <span class="sep">/</span> 470 <span class="sep">/</span> 480</td><td>15.09 <span class="sep">/</span> 15.94 <span class="sep">/</span> 15.48</td></tr>
-          </tbody>
-        </table>
-      </div>
-      <p class="tnote">Each cell gives the CFX baseline / the CFX model with the electron enthalpy at the electrode wall temperatures / arcFoam. With the electrode model CFX's peak temperature rises with refinement, as arcFoam's does: the opposite trends of the baseline come from the electrode term.</p>
       <p class="hint">Select any figure to enlarge it.</p>
     </div>
   </section>
@@ -384,17 +366,17 @@
       <div class="prose">
         <p class="eyebrow">Against the measurement</p>
         <h2>Both codes within 0.27&nbsp;mm of the measured isotherms</h2>
-        <p>Hsu, Etemadi and Pfender measured the arc's temperature field spectroscopically. Their isotherms are available as the markers of Wang et al.'s replot (2022), extracted here from the figure's vector drawing, so the data are second-hand. Against them both codes place their isotherms within 0.27&nbsp;mm (CFX) and 0.22&nbsp;mm (arcFoam) on average on the flat cathode, and within 0.25&nbsp;mm (CFX) and 0.20&nbsp;mm (arcFoam) on the experiment's conical cathode.</p>
+        <p>Hsu, Etemadi and Pfender measured the arc's temperature field spectroscopically. Their isotherms are available as the markers of Wang et al.'s replot (2022), extracted here from the figure's vector drawing, so the data are second-hand. Against them the measured points lie on average 0.27&nbsp;mm (CFX) and 0.22&nbsp;mm (arcFoam) from the computed isotherms on the flat cathode, and 0.25&nbsp;mm (CFX) and 0.20&nbsp;mm (arcFoam) on the experiment's conical cathode.</p>
         <p>Next to the cathode both codes are hotter than the experiment: on the flat cathode the computed 21&nbsp;kK isotherm reaches 2.9&nbsp;mm (CFX) and 2.7&nbsp;mm (arcFoam) down the axis from the cathode, the measured one 0.9&nbsp;mm; with the cone, CFX's reaches 2.6&nbsp;mm below the tip. The cone alone does not remove the excess. The most likely cause is the uniform current density over the cathode spot, where Hsu's model spread the current with an exponential profile, the boundary condition to which Hsu and Pfender found the results most sensitive.</p>
       </div>
       <div class="gallery">
         <figure class="shot light">
-          <button class="zoom" type="button" aria-label="Enlarge Fig. 5"><img src="assets/thermal-arc_isotherms_vs_experiment.png" width="1095" height="1149" alt="Computed isotherms from 11 to 21 kK as coloured lines, solid for CFX and dashed for arcFoam, with the measured points as dots of the same colours, from the cathode at the top to the anode at the bottom; the lines pass close to the dots except near the cathode, where the hottest computed isotherms reach further down the axis." loading="lazy" decoding="async"></button>
-          <figcaption><span class="mono">Fig. 5</span>Case A1 (flat cathode, fine mesh): computed isotherms, CFX (solid) and arcFoam (dashed), against the measured points of Hsu et al. as replotted by Wang et al. (second-hand data).</figcaption>
+          <button class="zoom" type="button" aria-label="Enlarge Fig. 4"><img src="assets/thermal-arc_isotherms_vs_experiment.png" width="1095" height="1149" alt="Computed isotherms from 11 to 21 kK as coloured lines, solid for CFX and dashed for arcFoam, with the measured points as dots of the same colours, from the cathode at the top to the anode at the bottom; the lines pass close to the dots except near the cathode, where the hottest computed isotherms reach further down the axis." loading="lazy" decoding="async"></button>
+          <figcaption><span class="mono">Fig. 4</span>Case A1 (flat cathode, fine mesh): computed isotherms, CFX (solid) and arcFoam (dashed), against the measured points of Hsu et al. as replotted by Wang et al. (second-hand data).</figcaption>
         </figure>
         <figure class="shot light">
-          <button class="zoom" type="button" aria-label="Enlarge Fig. 6"><img src="assets/thermal-arc_cone_isotherms_vs_experiment.png" width="976" height="1084" alt="The same comparison for the conical cathode: coloured isotherm lines from 11 to 21 kK, solid for CFX and dashed for arcFoam, close to the measured dots in the column and reaching further down than the measurement near the tip." loading="lazy" decoding="async"></button>
-          <figcaption><span class="mono">Fig. 6</span>Case B1 (conical cathode, medium mesh): computed isotherms, CFX (solid) and arcFoam (dashed), against the same measured points.</figcaption>
+          <button class="zoom" type="button" aria-label="Enlarge Fig. 5"><img src="assets/thermal-arc_cone_isotherms_vs_experiment.png" width="976" height="1084" alt="The same comparison for the conical cathode: coloured isotherm lines from 11 to 21 kK, solid for CFX and dashed for arcFoam, close to the measured dots in the column and reaching further down than the measurement near the tip." loading="lazy" decoding="async"></button>
+          <figcaption><span class="mono">Fig. 5</span>Case B1 (conical cathode, medium mesh): computed isotherms, CFX (solid) and arcFoam (dashed), against the same measured points.</figcaption>
         </figure>
       </div>
       <p class="hint">Select any figure to enlarge it.</p>
@@ -405,54 +387,53 @@
     <div class="wrap">
       <div class="prose">
         <p class="eyebrow">The experiment's cathode</p>
-        <h2>A conical cathode needs its own magnetic condition</h2>
+        <h2>Both codes on the experiment's conical cathode</h2>
         <p>Case B1 follows the experiment: a 60&deg; conical cathode with a flat tip whose area carries the current at the same density, and gas entering 3&nbsp;mm above the tip at 1000&nbsp;K, on three meshes of 4297, 9520 and 21420 cells whose cells at the tip's edge are 30.0, 20.0 and 13.3&nbsp;&micro;m.</p>
-        <p>With the flat cathode's magnetic condition on every boundary the case converges and its numbers look plausible, but its field breaks Ampère's law: outside the arc <i>B</i><sub>&theta;</sub> is only 0.37 to 0.86 of &mu;<sub>0</sub><i>I</i>/(2&pi;<i>r</i>), and at the spot's edge it reaches 0.30&nbsp;T, where the whole current allows 0.055&nbsp;T. The cone and rod carry the current out of the domain, and the condition holds their vector potential at the value of the side opening. With the vector potential of the line current on the cone and rod, <i>B</i><sub>&theta;</sub> lies within 0.96 to 1.03 of &mu;<sub>0</sub><i>I</i>/(2&pi;<i>r</i>) outside the arc, and Ampère's law is met within 5.3&nbsp;% (mean 1.4&nbsp;%) more than 1.0&nbsp;mm below the tip.</p>
-        <p>Started from the first conical solution, the corrected case converges with the same scheme to every target of the solver: 25.0&nbsp;kK, 461&nbsp;m/s and 14.77&nbsp;V, within 6&nbsp;% of the flat cathode on the same mesh. It fits the measured isotherms within 0.25&nbsp;mm on average, against 0.57&nbsp;mm with the wrong field. On three meshes its peak temperature converges with an apparent order of 0.84 and a grid convergence index (GCI) of 0.9&nbsp;% on the fine mesh, and the jet with 3.3&nbsp;% (order 0.31); the voltage rises with each refinement, by 2.9 and 3.3&nbsp;%, as on the flat cathode.</p>
-      </div>
-      <div class="lesson">
-        <span class="mono">Lesson</span>
-        A magnetic condition that is exact for flat electrodes breaks Ampère's law on a conical cathode, whose body carries the current out of the domain. The first conical case converged and looked plausible; only the Ampère check exposed the fault. Every new electrode geometry needs that check.
+        <p>The case was first solved with a magnetic condition on the cathode's surface. CFX converges on every mesh to every target of the solver. On the medium mesh it gives 25.0&nbsp;kK, 461&nbsp;m/s and 14.77&nbsp;V, within 6&nbsp;% of the flat cathode on the same mesh, and the measured points lie on average 0.25&nbsp;mm from its isotherms. On three meshes its peak temperature converges with an apparent order of 0.84 and a grid convergence index (GCI) of 0.9&nbsp;% on the fine mesh, and the jet with 3.3&nbsp;% (order 0.31); the voltage rises with each refinement, by 2.9 and 3.3&nbsp;%, as on the flat cathode. Outside the arc the magnetic field lies within 0.96 to 1.03 of Ampère's &mu;<sub>0</sub><i>I</i>/(2&pi;<i>r</i>).</p>
+        <p>In the final model the magnetic field is solved through the tungsten cathode as well as the gas. It moves CFX's peak temperature, jet and voltage by at most 1.4&nbsp;%, so the results above stand.</p>
       </div>
       <figure class="shot light mid">
-        <button class="zoom" type="button" aria-label="Enlarge Fig. 7"><img src="assets/thermal-arc_cone_mesh_medium.png" width="1800" height="780" alt="Left: the whole conical-cathode domain, a plane 15 mm wide and 13 mm high with the cone at the top left and cells packed along the axis and below the tip. Right: a close-up of the cells round the tip's edge, where the flat tip meets the cone." loading="lazy" decoding="async"></button>
-        <figcaption><span class="mono">Fig. 7</span>The medium mesh of case B1 (9520 cells), the same in CFX and OpenFOAM, and its cells at the tip's edge.</figcaption>
+        <button class="zoom" type="button" aria-label="Enlarge Fig. 6"><img src="assets/thermal-arc_cone_mesh_medium.png" width="1800" height="780" alt="Left: the whole conical-cathode domain, a plane 15 mm wide and 13 mm high with the cone at the top left and cells packed along the axis and below the tip. Right: a close-up of the cells round the tip's edge, where the flat tip meets the cone." loading="lazy" decoding="async"></button>
+        <figcaption><span class="mono">Fig. 6</span>The medium mesh of case B1 (9520 cells), the same in CFX and OpenFOAM, and its cells at the tip's edge.</figcaption>
       </figure>
       <h3>Against the published models</h3>
       <div class="tbl">
         <table class="data">
-          <thead><tr><th scope="col">Quantity</th><th scope="col">CFX, B1</th><th scope="col">CFX, flat cathode's condition</th><th scope="col">Hsu's model</th><th scope="col">Wang's model</th></tr></thead>
+          <thead><tr><th scope="col">Quantity</th><th scope="col">CFX, B1</th><th scope="col">Hsu's model</th><th scope="col">Wang's model</th></tr></thead>
           <tbody>
-            <tr><th scope="row">Peak temperature <span class="muted">(kK)</span></th><td>25.0</td><td>23.4</td><td>21.2</td><td>20.8</td></tr>
-            <tr><th scope="row">Peak velocity <span class="muted">(m/s)</span></th><td>461</td><td>552</td><td>294</td><td>290</td></tr>
-            <tr><th scope="row">Column voltage <span class="muted">(V)</span></th><td>14.77</td><td>13.15</td><td>13.3</td><td>11.3</td></tr>
-            <tr><th scope="row">Overpressure below the cathode <span class="muted">(Pa)</span></th><td>1250</td><td>1579</td><td>842</td><td>852</td></tr>
-            <tr><th scope="row">Anode current density on the axis <span class="muted">(MA/m<sup>2</sup>)</span></th><td>5.60</td><td>8.57</td><td>3.1</td><td>2.9</td></tr>
+            <tr><th scope="row">Peak temperature <span class="muted">(kK)</span></th><td>25.0</td><td>21.2</td><td>20.8</td></tr>
+            <tr><th scope="row">Peak velocity <span class="muted">(m/s)</span></th><td>461</td><td>294</td><td>290</td></tr>
+            <tr><th scope="row">Column voltage <span class="muted">(V)</span></th><td>14.77</td><td>13.3</td><td>11.3</td></tr>
+            <tr><th scope="row">Overpressure below the cathode <span class="muted">(Pa)</span></th><td>1250</td><td>842</td><td>852</td></tr>
+            <tr><th scope="row">Anode current density on the axis <span class="muted">(MA/m<sup>2</sup>)</span></th><td>5.60</td><td>3.1</td><td>2.9</td></tr>
           </tbody>
         </table>
       </div>
-      <p class="tnote">The models of Hsu et al. and Wang et al. are model results, as tabulated by Wang et al., not measurements. Against Hsu's model, B1's voltage lies 11&nbsp;% above, its peak temperature 18&nbsp;% and its jet 57&nbsp;%; Hsu et al. spread the cathode current with an exponential profile, where B1 carries it on its flat tip at a uniform density, the boundary condition to which Hsu and Pfender found the results most sensitive.</p>
+      <p class="tnote">CFX, B1: the case with the magnetic condition on the cathode's surface. The models of Hsu et al. and Wang et al. are model results, as tabulated by Wang et al., not measurements. Against Hsu's model, B1's voltage lies 11&nbsp;% above, its peak temperature 18&nbsp;% and its jet 57&nbsp;%; Hsu et al. spread the cathode current with an exponential profile, where B1 carries it on its flat tip at a uniform density, the boundary condition to which Hsu and Pfender found the results most sensitive.</p>
       <h3>Both codes on the cone</h3>
       <div class="prose">
-        <p>arcFoam runs case B1 on the same three meshes, with the same magnetic condition on the cathode body and a limited non-orthogonal correction of the field equations. On the coarse and medium meshes it lies within 3.1&nbsp;% of CFX's peak temperature and 2.6&nbsp;% of its voltage, with a jet 4.2 and 5.1&nbsp;% slower. On the fine mesh it departs from CFX: its peak velocity, 570&nbsp;m/s, sits beside the cone near the tip's edge, and its jet on the axis reaches only 262&nbsp;m/s, against 460&nbsp;m/s in CFX on the same mesh (the open question at the tip, below).</p>
+        <p>arcFoam runs case B1 on the meshes of the CFX runs. With the condition on the cathode's surface it lies on the medium mesh within 2.4&nbsp;% of CFX's peak temperature and 2.6&nbsp;% of its voltage, and the measured points lie on average 0.20&nbsp;mm from its isotherms (Fig. 5). In the final model, with the field solved through the cathode in both codes, its jet at 200&nbsp;A lies within 0.8&nbsp;% of CFX's.</p>
       </div>
-      <div class="tbl wide">
+      <figure class="shot narrow">
+        <button class="zoom" type="button" aria-label="Enlarge Fig. 7"><img src="assets/thermal-arc_cone_split_dark.png" width="1224" height="1069" alt="A grey conical cathode above an orange anode bar, with the arc between them glowing yellow under the tip and fading through orange and purple towards the anode: the left half from OpenFOAM, the right half from CFX, mirror images with white isotherm lines." loading="lazy" decoding="async"></button>
+        <figcaption><span class="mono">Fig. 7</span>The experiment's conical tungsten cathode, one 200&nbsp;A arc, one mesh, two codes: arcFoam (left half, mean over 4 to 5&nbsp;ms; peak 24.4&nbsp;kK) and CFX (right half; peak 25.0&nbsp;kK), temperature on one colour scale with isotherms every 5&nbsp;kK (case B1 with the magnetic condition on the cathode's surface, medium mesh).</figcaption>
+      </figure>
+      <h3>Followed to 5&nbsp;ms on the finest mesh</h3>
+      <div class="prose">
+        <p>With the tip's sharp edge, OpenFOAM's finest-mesh results differ from CFX's: a jet of 570&nbsp;m/s forms beside the cone at the tip's edge and runs up it, and the jet on the axis reaches 262&nbsp;m/s, against 460&nbsp;m/s in CFX on the same mesh (OpenFOAM's means over 4 to 5&nbsp;ms, with the condition on the cathode's surface). Solving the field through the cathode leaves that edge jet as it was. CFX's peak temperature and jet converge with the mesh; OpenFOAM's do not.</p>
+        <p>On the finest mesh, with the field solved through the cathode and the tip's edge rounded to a radius of 0.1&nbsp;mm, OpenFOAM follows the arc for 5&nbsp;ms on 8&nbsp;cores, 422048 time steps in 7.3&nbsp;h, and CFX solves the steady arc. Developed, OpenFOAM's plasma jet peaks on the axis at 464&nbsp;m/s, 2.5&nbsp;mm below the tip, against CFX's 460&nbsp;m/s at 2.4&nbsp;mm, and its peak temperature lies 0.9&nbsp;% below CFX's. Its voltage lies 6.9&nbsp;% above; with CFX's extended electrode model the two codes' voltages agree within 1.0&nbsp;%, and their peak temperatures and jets within 0.03 and 0.4&nbsp;%.</p>
+      </div>
+      <div class="tbl">
         <table class="data">
-          <thead><tr><th scope="col">Quantity</th><th scope="col">CFX coarse</th><th scope="col">CFX medium</th><th scope="col">CFX fine</th><th scope="col">arcFoam coarse</th><th scope="col">arcFoam medium</th><th scope="col">arcFoam fine</th></tr></thead>
+          <thead><tr><th scope="col">Quantity</th><th scope="col">OpenFOAM, 4 to 5&nbsp;ms</th><th scope="col">CFX</th></tr></thead>
           <tbody>
-            <tr><th scope="row">Peak temperature <span class="muted">(kK)</span></th><td>25.06</td><td>24.96</td><td>24.88</td><td>24.30</td><td>24.37</td><td>24.34</td></tr>
-            <tr><th scope="row">Peak velocity <span class="muted">(m/s)</span></th><td>463</td><td>461</td><td>460</td><td>444</td><td>438</td><td>570</td></tr>
-            <tr><th scope="row">Peak velocity on the axis <span class="muted">(m/s)</span></th><td>463</td><td>461</td><td>460</td><td>444</td><td>437</td><td>262</td></tr>
-            <tr><th scope="row">Column voltage <span class="muted">(V)</span></th><td>14.35</td><td>14.77</td><td>15.25</td><td>14.53</td><td>15.14</td><td>14.69</td></tr>
-            <tr><th scope="row">Pressure at the tip <span class="muted">(Pa)</span></th><td>1224</td><td>1253</td><td>1271</td><td>1269</td><td>1669</td><td>378</td></tr>
+            <tr><th scope="row">Plasma jet on the axis <span class="muted">(m/s)</span></th><td>464</td><td>460</td></tr>
+            <tr><th scope="row">Peak temperature <span class="muted">(K)</span></th><td>24631</td><td>24856</td></tr>
+            <tr><th scope="row">Column voltage <span class="muted">(V)</span></th><td>16.15</td><td>15.10</td></tr>
           </tbody>
         </table>
       </div>
-      <p class="tnote">Case B1 at 200&nbsp;A. CFX: steady solutions; arcFoam: the means over 4 to 5&nbsp;ms. The pressure at the tip is the largest on the axis within 0.5&nbsp;mm below the tip.</p>
-      <figure class="shot light">
-        <button class="zoom" type="button" aria-label="Enlarge Fig. 8"><img src="assets/thermal-arc_cone_axis_meshes.png" width="1540" height="638" alt="Three line plots along the axis below the tip: temperature, axial velocity and pressure. CFX's lines for the three meshes lie on top of one another; arcFoam's coarse and medium lines lie close to them in temperature and velocity, the medium one with a higher pressure peak at the tip; arcFoam's fine-mesh line gives a much lower velocity and a lower pressure at the tip." loading="lazy" decoding="async"></button>
-        <figcaption><span class="mono">Fig. 8</span>Temperature (a), axial velocity (b) and pressure (c) on the axis of case B1 on the three meshes: CFX (solid) and arcFoam (dashed).</figcaption>
-      </figure>
+      <p class="tnote">Case B1 at 200&nbsp;A on the finest mesh, the tip's edge rounded (radius 0.1&nbsp;mm, assumed). OpenFOAM: the means over 4 to 5&nbsp;ms; CFX: the steady solution, without the extended electrode model.</p>
       <p class="hint">Select any figure to enlarge it.</p>
     </div>
   </section>
@@ -465,8 +446,8 @@
         <p>The spot keeps Hsu's current density, so that its radius grows with the current, <i>r</i><sub>s</sub>&nbsp;=&nbsp;&radic;(<i>I</i>/(&pi;<i>J</i><sub>c</sub>)). On the flat cathode, CFX's column voltage rises from 12.17 to 16.78&nbsp;V, the peak temperature from 22.2 to 27.7&nbsp;kK and the jet from 252 to 704&nbsp;m/s. The arc grows in length and width: the 20&nbsp;kK core reaches 1.1&nbsp;mm below the cathode at 100&nbsp;A and 6.4&nbsp;mm at 300&nbsp;A, and the 10&nbsp;kK isotherm at mid-gap widens from 3.26 to 4.08&nbsp;mm.</p>
       </div>
       <figure class="shot">
-        <button class="zoom" type="button" aria-label="Enlarge Fig. 9"><img src="assets/thermal-arc_current_sweep_dark.png" width="2600" height="710" alt="Five temperature fields side by side at 100, 150, 200, 250 and 300 A, each below a flat grey cathode with a yellow spot: the hot yellow core grows longer and wider as the current rises." loading="lazy" decoding="async"></button>
-        <figcaption><span class="mono">Fig. 9</span>The flat-cathode arc in CFX at 100, 150, 200, 250 and 300&nbsp;A on one colour scale, with the cathode spot marked at the top (medium mesh).</figcaption>
+        <button class="zoom" type="button" aria-label="Enlarge Fig. 8"><img src="assets/thermal-arc_current_sweep_dark.png" width="2600" height="710" alt="Five temperature fields side by side at 100, 150, 200, 250 and 300 A, each below a flat grey cathode with a yellow spot: the hot yellow core grows longer and wider as the current rises." loading="lazy" decoding="async"></button>
+        <figcaption><span class="mono">Fig. 8</span>The flat-cathode arc in CFX at 100, 150, 200, 250 and 300&nbsp;A on one colour scale, with the cathode spot marked at the top (medium mesh).</figcaption>
       </figure>
       <div class="tbl">
         <table class="data">
@@ -483,59 +464,25 @@
       <p class="tnote">The flat-cathode arc in CFX, medium mesh. The radiated share is the radiated power over the Joule power.</p>
       <h3>The conical cathode in both codes</h3>
       <div class="prose">
-        <p>On the conical cathode the tip's radius follows the same rule, from 0.515&nbsp;mm at 100&nbsp;A to 0.892&nbsp;mm at 300&nbsp;A, and both codes run the arc on the medium mesh. From 200 to 300&nbsp;A arcFoam lies within 2.8&nbsp;% of CFX's peak temperature and 2.6&nbsp;% of its voltage, with a jet between 4 and 12&nbsp;% slower. Below 200&nbsp;A the codes part: arcFoam's jet is 75&nbsp;% faster than CFX's at 100&nbsp;A and 35&nbsp;% faster at 150&nbsp;A, and its voltage 15 and 7&nbsp;% higher. CFX's jet at 100&nbsp;A does not depend on its mesh: on three meshes it reaches 238.0, 238.4 and 238.2&nbsp;m/s, a GCI of 0.12&nbsp;%.</p>
+        <p>On the conical cathode the tip's radius follows the same rule, from 0.515&nbsp;mm at 100&nbsp;A to 0.892&nbsp;mm at 300&nbsp;A, and both codes run the arc on the medium mesh with the field solved through the cathode. OpenFOAM follows each current for 9&nbsp;ms (100&nbsp;A for 7&nbsp;ms); over the last quarter of a millisecond each voltage changes by less than 0.5&nbsp;% of its value per millisecond. Against CFX with its extended electrode model, OpenFOAM keeps its peak temperature within 1.2&nbsp;% and its jet within 2.4&nbsp;% at every current, and its voltage runs from 1.0&nbsp;% above CFX's at 100&nbsp;A to 4.7&nbsp;% below at 300&nbsp;A: the difference lies in the arc column, whose voltage rises less with the current in OpenFOAM.</p>
       </div>
-      <figure class="shot light">
-        <button class="zoom" type="button" aria-label="Enlarge Fig. 10"><img src="assets/thermal-arc_cone_current_sweep.png" width="1540" height="605" alt="Three charts against the current from 100 to 300 A: column voltage, peak temperature and peak velocity, CFX solid and arcFoam dashed. The voltage and the temperature rise together in both codes; arcFoam's velocity sits above CFX's at 100 and 150 A and below it at 250 and 300 A; at 200 A an open square marks arcFoam's fine mesh well above the rest." loading="lazy" decoding="async"></button>
-        <figcaption><span class="mono">Fig. 10</span>Column voltage (a), peak temperature (b) and peak velocity (c) of the conical-cathode arc against the current: CFX (solid) and arcFoam (dashed) on the medium mesh, and both on the fine mesh at 200&nbsp;A (open symbols).</figcaption>
+      <figure class="shot light mid">
+        <button class="zoom" type="button" aria-label="Enlarge Fig. 9"><img src="assets/thermal-arc_voltage_9ms.png" width="1260" height="980" alt="Three charts. Top left: OpenFOAM's voltage at 100, 150, 200, 250 and 300 A from 5 to 9 ms, each line levelling off, with CFX's values as dotted lines in the same colours. Top right: the rate of each voltage in per cent per millisecond, all ending inside a grey band of plus or minus 0.5. Bottom left: the voltage against the current from 100 to 300 A, OpenFOAM's solid line running between CFX's two lines, with and without the electrode layer, from 150 A up." loading="lazy" decoding="async"></button>
+        <figcaption><span class="mono">Fig. 9</span>OpenFOAM's arc voltage on the conical cathode, medium mesh, followed from 5 to 9&nbsp;ms (100&nbsp;A to 7&nbsp;ms): (a) the voltage against CFX with its extended electrode model ("the layer" in the legend; dotted, in the same colour); (b) its rate over each quarter of a millisecond, at the end below 0.5&nbsp;% of the voltage per ms at every current; (c) the voltage from 100 to 300&nbsp;A at the latest state and at 6&nbsp;ms (open circles), against CFX with and without the layer. C4 in the legend: the magnetic field solved through the cathode.</figcaption>
       </figure>
       <div class="tbl wide">
         <table class="data">
-          <thead><tr><th scope="col">Current <span class="u">(A)</span></th><th scope="col">Peak <i>T</i> <span class="u">(kK)</span>: CFX / arcFoam</th><th scope="col">Peak <i>u</i> <span class="u">(m/s)</span>: CFX / arcFoam</th><th scope="col">Voltage <span class="u">(V)</span>: CFX / arcFoam</th></tr></thead>
+          <thead><tr><th scope="col">Current <span class="u">(A)</span></th><th scope="col">Voltage <span class="u">(V)</span>: OpenFOAM / CFX</th><th scope="col">Voltage, OpenFOAM against CFX</th><th scope="col">Peak <i>T</i>, OpenFOAM against CFX</th><th scope="col">Peak <i>u</i>, OpenFOAM against CFX</th></tr></thead>
           <tbody>
-            <tr><th scope="row">100</th><td>21.27 <span class="sep">/</span> 20.40</td><td>238 <span class="sep">/</span> 416</td><td>12.07 <span class="sep">/</span> 13.91</td></tr>
-            <tr><th scope="row">150</th><td>23.49 <span class="sep">/</span> 22.62</td><td>351 <span class="sep">/</span> 475</td><td>13.51 <span class="sep">/</span> 14.49</td></tr>
-            <tr><th scope="row">200</th><td>24.96 <span class="sep">/</span> 24.37</td><td>461 <span class="sep">/</span> 438</td><td>14.77 <span class="sep">/</span> 15.14</td></tr>
-            <tr><th scope="row">250</th><td>26.11 <span class="sep">/</span> 25.69</td><td>568 <span class="sep">/</span> 500</td><td>15.87 <span class="sep">/</span> 15.72</td></tr>
-            <tr><th scope="row">300</th><td>27.16 <span class="sep">/</span> 26.42</td><td>670 <span class="sep">/</span> 643</td><td>16.85 <span class="sep">/</span> 16.71</td></tr>
+            <tr><th scope="row">100</th><td>12.74 <span class="sep">/</span> 12.62</td><td>+1.0&nbsp;%</td><td>&minus;0.3&nbsp;%</td><td>&minus;1.6&nbsp;%</td></tr>
+            <tr><th scope="row">150</th><td>13.86 <span class="sep">/</span> 14.17</td><td>&minus;2.2&nbsp;%</td><td>&minus;0.5&nbsp;%</td><td>&minus;0.7&nbsp;%</td></tr>
+            <tr><th scope="row">200</th><td>14.98 <span class="sep">/</span> 15.54</td><td>&minus;3.6&nbsp;%</td><td>&minus;0.7&nbsp;%</td><td>&minus;1.2&nbsp;%</td></tr>
+            <tr><th scope="row">250</th><td>16.01 <span class="sep">/</span> 16.69</td><td>&minus;4.1&nbsp;%</td><td>&minus;0.8&nbsp;%</td><td>&minus;1.4&nbsp;%</td></tr>
+            <tr><th scope="row">300</th><td>16.93 <span class="sep">/</span> 17.76</td><td>&minus;4.7&nbsp;%</td><td>&minus;1.2&nbsp;%</td><td>&minus;2.3&nbsp;%</td></tr>
           </tbody>
         </table>
       </div>
-      <p class="tnote">The conical-cathode arc on the medium mesh. arcFoam: the means over 4 to 5&nbsp;ms.</p>
-      <p class="hint">Select any figure to enlarge it.</p>
-    </div>
-  </section>
-
-  <section class="section" id="tip">
-    <div class="wrap">
-      <div class="prose">
-        <p class="eyebrow">Open question</p>
-        <h2>What the conical tip's edge does to arcFoam</h2>
-        <p>On its fine conical mesh arcFoam forms a jet of 570&nbsp;m/s beside the cone, 0.29&nbsp;mm from the tip's edge, in every one of the 10280 samples of its averaging window, and the gas beside the cone flows up it, away from the tip, at up to 83&nbsp;m/s. On the coarse and medium meshes, and in CFX on every mesh, the gas there flows down the cone towards the tip. The jet on the axis falls to 262&nbsp;m/s and the pressure on the axis at the tip to 378&nbsp;Pa, against 1271&nbsp;Pa in CFX. CFX's peak temperature and jet converge with the mesh; arcFoam's do not, and no GCI can be given for its conical cathode.</p>
-        <p>Within 0.1&nbsp;mm of the edge the two codes carry the same current density within 6&nbsp;%, but not the same magnetic field. Ampère's law bounds it there at &mu;<sub>0</sub><i>I</i>/(2&pi;<i>r</i><sub>s</sub>)&nbsp;=&nbsp;0.055&nbsp;T. CFX's field lies between 0.078 and 0.098&nbsp;T on the three meshes, while arcFoam's grows with refinement: 0.166, 0.193 and 0.266&nbsp;T. On the cone the line current's potential is fixed, while the flat tip leaves it free, so the potential changes at the edge: CFX's vertex-centred scheme holds one value on the edge node, while arcFoam's cell-centred scheme takes the change across the edge cell, and the field there grows as the cell shrinks. arcFoam also builds an overpressure at the edge, above the tip plane: 48711&nbsp;Pa on the fine mesh, and 714 and 619&nbsp;Pa at 100 and 150&nbsp;A on the medium mesh, against at most 9&nbsp;Pa in CFX.</p>
-      </div>
-      <figure class="shot light">
-        <button class="zoom" type="button" aria-label="Enlarge Fig. 11"><img src="assets/thermal-arc_cone_tip_flow.png" width="1540" height="781" alt="Three close-ups of gas speed and direction beside the grey conical tip: arcFoam on the medium mesh, arcFoam on the fine mesh and CFX on the fine mesh. In the first and the last the arrows run down the cone towards the tip and an orange jet starts on the axis; on arcFoam's fine mesh a bright jet forms at the tip's corner and runs up the cone, and the axial jet is weaker." loading="lazy" decoding="async"></button>
-        <figcaption><span class="mono">Fig. 11</span>Speed and direction of the flow next to the conical tip: arcFoam on the medium (a) and fine (b) meshes (means over 4 to 5&nbsp;ms) and CFX on the fine mesh (c), on one colour scale.</figcaption>
-      </figure>
-      <h3>Four tests of the tip</h3>
-      <div class="prose">
-        <p>The arcFoam tests ran in a local Docker container whose build of arcFoam has the cloud binary's SHA-256 and reproduced the first 1290 logged steps of the fine-mesh run to the last digit; the rounded tip ran in CFX as well.</p>
-      </div>
-      <div class="cards two">
-        <div class="card"><div class="k">V1 · the potential made continuous</div><p>Setting the tip face's potential to that of a uniform current column, continuous at the edge, lowers arcFoam's edge field on the medium mesh to 0.104&nbsp;T, near CFX's, but breaks the gauge: Ampère's law is off by 24 to 54&nbsp;% below the tip. The axial jet runs faster, by 10&nbsp;% at 100&nbsp;A and 19&nbsp;% at 200&nbsp;A, and the overpressure and the fine mesh's edge jet remain. <b>Not a fix.</b></p></div>
-        <div class="card"><div class="k">The face form of the Joule heating</div><p>It moves the 100&nbsp;A jet by 1.7&nbsp;%. <b>Not a fix.</b></p></div>
-        <div class="card"><div class="k">C3 · started from a developed arc</div><p>The fine mesh started from the medium mesh's developed arc forms the edge jet within 25&nbsp;&micro;s; from 0.25 to 0.50&nbsp;ms the peak sits at the edge in 84&nbsp;% of the samples, and by 0.5&nbsp;ms the pressure at the edge has reached 38.6&nbsp;kPa. <b>The start-up is not the cause.</b></p></div>
-        <div class="card"><div class="k">C1 · the tip's edge rounded</div><p>A fillet of an assumed 0.1&nbsp;mm radius in both codes. On its curved half the spot's magnetic condition turns with the face, so the field at the edge rises in every run, to between 0.17 and 1.77&nbsp;T, where Ampère's law allows 0.039&nbsp;T at 100&nbsp;A and 0.055&nbsp;T at 200&nbsp;A. CFX's jet falls 14.4&nbsp;% at 100&nbsp;A and 6.3&nbsp;% at 200&nbsp;A. <b>C1 changes the magnetic condition as well as the geometry, so it cannot settle the edge; it shows that the flow at a conical tip depends strongly on that condition, in both codes.</b></p></div>
-      </div>
-      <figure class="shot light">
-        <button class="zoom" type="button" aria-label="Enlarge Fig. 12"><img src="assets/thermal-arc_cone_tip_tests.png" width="1540" height="638" alt="Two charts over the first 0.5 ms on arcFoam's fine conical mesh: the share of samples with the peak velocity at the tip's edge, which stays near 100 percent for the sharp edge, settles near 84 percent for test C3 and falls to zero for test C1 after about 0.3 ms; and the peak velocity of each run." loading="lazy" decoding="async"></button>
-        <figcaption><span class="mono">Fig. 12</span>Where arcFoam's peak velocity sits on the fine conical mesh: the share of the samples in each 25&nbsp;&micro;s with the peak within 0.3&nbsp;mm of the tip's edge (a) and the mean peak velocity (b), for the run from the start-up with the sharp edge, test C3 from the medium mesh's developed arc and test C1 with the edge rounded.</figcaption>
-      </figure>
-      <div class="lesson">
-        <span class="mono">What holds, and what is next</span>
-        CFX's conical peak temperature and jet converge with the mesh, and CFX is the reference for the conical cathode; arcFoam's conical results hold on the coarse and medium meshes from 200 to 300&nbsp;A. The test that remains solves the magnetic field through the cathode in both codes, so that no condition on its surface is needed: it can settle whether the sharp edge makes arcFoam's overpressure.
-      </div>
+      <p class="tnote">The conical-cathode arc on the medium mesh with the magnetic field solved through the cathode. OpenFOAM: the means over 8.5 to 9&nbsp;ms (100&nbsp;A: 6.5 to 7&nbsp;ms); CFX: the converged runs with the extended electrode model.</p>
       <p class="hint">Select any figure to enlarge it.</p>
     </div>
   </section>
@@ -554,45 +501,36 @@
       <p class="eq"><span class="part">&nabla;&middot;<b>J</b> = 0</span><span class="part"><b>J</b> = &sigma;(&minus;&nabla;&phi; + <b>u</b> &times; <b>B</b>)</span><span class="no">(4)</span></p>
       <p class="eq"><span class="part">&nabla;<sup>2</sup><b>A</b> = &minus;&mu;<sub>0</sub><b>J</b></span><span class="part"><b>B</b> = &nabla; &times; <b>A</b></span><span class="no">(5)</span></p>
       <div class="prose">
-        <p>The Lorentz force <b>J</b>&nbsp;&times;&nbsp;<b>B</b> pinches the current towards the axis and drives the jet. The term (5<i>k</i><sub>B</sub>/2<i>e</i>)&nbsp;<b>J</b>&middot;&nabla;<i>T</i> in (3) is the divergence of the enthalpy flux that the electrons carry against the current; with the wall temperatures of the model it integrates to 86&nbsp;W at 200&nbsp;A. Outside the current, Ampère's law requires the azimuthal field (6), and on a cathode body that carries the current out of the domain the vector potential of the line current (7) is set, with <i>R</i>&nbsp;=&nbsp;15&nbsp;mm the radius of the domain:</p>
+        <p>The Lorentz force <b>J</b>&nbsp;&times;&nbsp;<b>B</b> pinches the current towards the axis and drives the jet. The term (5<i>k</i><sub>B</sub>/2<i>e</i>)&nbsp;<b>J</b>&middot;&nabla;<i>T</i> in (3) is the divergence of the enthalpy flux that the electrons carry against the current. Outside the current, Ampère's law requires the azimuthal field (6), against which every run is checked:</p>
       </div>
       <p class="eq"><span class="part"><i>B</i><sub>&theta;</sub> = &mu;<sub>0</sub><i>I</i><sub>enc</sub> / (2&pi;<i>r</i>)</span><span class="no">(6)</span></p>
-      <p class="eq"><span class="part"><i>A</i><sub>x</sub> = (&mu;<sub>0</sub><i>I</i> / 2&pi;) ln(<i>R</i> / <i>r</i>)</span><span class="no">(7)</span></p>
       <div class="split">
         <div>
           <h3>Argon properties</h3>
           <div class="prose">
-            <p>Both codes read one table at 1&nbsp;atm, from 300 to 30000&nbsp;K in steps of 100&nbsp;K: the S16 table of the OpenFOAM guide package, with the composition from the Saha equations with Debye lowering, the transport properties from Chapman&ndash;Enskog theory, and the radiative loss as 4&pi; times the net emission coefficient of a 1&nbsp;mm sphere, the least certain column (about a factor of 2). CFX takes the specific heat as d<i>h</i>/d<i>T</i> of the table's enthalpy, so that its enthalpy agrees with arcFoam's.</p>
+            <p>Both codes read one table at 1&nbsp;atm, from 300 to 30000&nbsp;K in steps of 100&nbsp;K: the S16 table of the OpenFOAM guide package, with the composition from the Saha equations with Debye lowering, the transport properties from Chapman&ndash;Enskog theory, and the radiative loss as 4&pi; times the net emission coefficient of a 1&nbsp;mm sphere, the least certain column (about a factor of 2).</p>
           </div>
         </div>
         <div>
           <h3>Boundary conditions of case A1</h3>
           <div class="tbl" style="margin-top:.4rem">
             <table class="data wraps">
-              <thead><tr><th scope="col">Boundary</th><th scope="col">Current</th><th scope="col">Energy</th><th scope="col">Magnetic</th></tr></thead>
+              <thead><tr><th scope="col">Boundary</th><th scope="col">Current</th><th scope="col">Energy</th></tr></thead>
               <tbody>
-                <tr><th scope="row">Cathode spot</th><td><i>J</i> = 1.2&nbsp;&times;&nbsp;10<sup>8</sup>&nbsp;A/m<sup>2</sup> into the gas</td><td>3000&nbsp;K</td><td>insulated</td></tr>
-                <tr><th scope="row">Rest of cathode</th><td>no current</td><td>3000&nbsp;K</td><td>insulated</td></tr>
-                <tr><th scope="row">Anode</th><td>&phi; = 0&nbsp;V</td><td>1000&nbsp;K</td><td>insulated</td></tr>
-                <tr><th scope="row">Openings</th><td>no current</td><td>inflow at 300&nbsp;K, 0&nbsp;Pa</td><td>insulated</td></tr>
+                <tr><th scope="row">Cathode spot</th><td><i>J</i> = 1.2&nbsp;&times;&nbsp;10<sup>8</sup>&nbsp;A/m<sup>2</sup> into the gas</td><td>3000&nbsp;K</td></tr>
+                <tr><th scope="row">Rest of cathode</th><td>no current</td><td>3000&nbsp;K</td></tr>
+                <tr><th scope="row">Anode</th><td>&phi; = 0&nbsp;V</td><td>1000&nbsp;K</td></tr>
+                <tr><th scope="row">Openings</th><td>no current</td><td>inflow at 300&nbsp;K, 0&nbsp;Pa</td></tr>
               </tbody>
             </table>
           </div>
-          <p class="tnote">Insulated: <b>n</b>&nbsp;&times;&nbsp;<b>A</b>&nbsp;=&nbsp;0, the field parallel to the boundary. The cathode spot and the anode take the heat flux of arcFoam's faces at their wall temperatures.</p>
         </div>
-      </div>
-      <h3>Four parts of the CFX set-up that decide the result</h3>
-      <div class="cards two">
-        <div class="card"><div class="k">Magnetic boundary</div><p>The Ansys arc examples set the magnetic field normal to the boundaries, which forces the tangential field to zero at the electrodes and openings, where (6) needs it: with the flow frozen this misses Ampère's law by up to 329&nbsp;%, where the option that keeps the field parallel to the boundary meets it within 1.6&nbsp;% (mean 0.14&nbsp;%) at radii of 0.7&nbsp;mm and more. The converged flat-cathode runs keep within 3.6&nbsp;% (below).</p></div>
-        <div class="card"><div class="k">Electrode nodes</div><p>CFX is vertex-centred: its electrode nodes carry the wall temperature, at which argon conducts almost nothing, so the current would be forced through insulating nodes. The current-carrying electrodes take arcFoam's face heat flux as a heat transfer coefficient, so that their nodes keep the plasma's temperature and conductivity.</p></div>
-        <div class="card"><div class="k">Enthalpy table</div><p>CFX integrates the enthalpy with a pressure term even when the density depends on temperature alone, and a start-up pressure pulse shifted the temperature far below every boundary value. The table's pressure range is narrowed to 1.00 to 1.03&nbsp;bar and clipped, so that <i>h</i>&nbsp;=&nbsp;<i>h</i>(<i>T</i>) as in arcFoam.</p></div>
-        <div class="card"><div class="k">Solution</div><p>Transient starts failed at every time step tried. The steady solution comes from false time stepping: the pseudo-time step rises tenfold every 100 iterations from 10&nbsp;ns to 0.5&nbsp;&micro;s while the spot current rises from 10 to 100&nbsp;% over 600 iterations; a continuation with a local pseudo-time step then converges the slow outer gas, with the electromagnetic equations on their own physical step, given to the solver in a command file because CFX-Pre drops these settings.</p></div>
       </div>
       <div class="split" style="margin-top:1.6rem">
         <div>
           <h3>arcFoam in OpenFOAM</h3>
           <div class="prose">
-            <p>arcFoam v1.6 solves the same equations transiently with a low-Mach pressure-based algorithm on cell centres, finds the temperature from the enthalpy in the table, and imposes the spot current as a fixed gradient of the potential; its results are time means. The guide package's runs S16 on the three meshes are the reference for case A1. A container package adds the conical cathode and its current sweep; it ran ten cases on the meshes of the CFX runs, node for node: case A1 and case B1 on three meshes each, and the conical-cathode arc at 100, 150, 250 and 300&nbsp;A on the medium mesh, each over 5&nbsp;ms of arc time, averaged and checked over the last 1&nbsp;ms. The ten cases took 105&nbsp;core-hours, 67 of them on the fine conical mesh, whose time step the Courant limit held at 9.7&nbsp;ns.</p>
+            <p>arcFoam v1.6 solves the same equations transiently with a low-Mach pressure-based algorithm on cell centres; its results are time means. The guide package's runs S16 on the three meshes are the reference for case A1. A container package ran ten cases on the meshes of the CFX runs, node for node: case A1 and case B1 on three meshes each, and the conical-cathode arc at 100, 150, 250 and 300&nbsp;A on the medium mesh, each over 5&nbsp;ms of arc time, averaged and checked over the last 1&nbsp;ms, in 105&nbsp;core-hours. The later runs, with the magnetic field solved through the cathode as well, follow the conical arc for up to 9&nbsp;ms in local Docker containers.</p>
           </div>
         </div>
         <div>
@@ -602,11 +540,9 @@
               <thead><tr><th scope="col">Item</th><th scope="col">CFX</th><th scope="col">arcFoam</th></tr></thead>
               <tbody>
                 <tr><th scope="row">Discretisation</th><td>vertex-centred, coupled</td><td>cell-centred, segregated</td></tr>
-                <tr><th scope="row">Solution</th><td>steady (false time stepping)</td><td>transient, time-averaged</td></tr>
+                <tr><th scope="row">Solution</th><td>steady</td><td>transient, time-averaged</td></tr>
                 <tr><th scope="row">Ohm's law</th><td>with <b>u</b>&nbsp;&times;&nbsp;<b>B</b></td><td>without</td></tr>
                 <tr><th scope="row">Heat flux</th><td>&kappa;&nabla;<i>T</i></td><td>(&kappa;/<i>c</i><sub>p</sub>)&nabla;<i>h</i></td></tr>
-                <tr><th scope="row">Electrodes</th><td>heat transfer coefficient on the nodes</td><td>face values</td></tr>
-                <tr><th scope="row">Electron enthalpy at the electrodes</th><td>at the electrode nodes</td><td>at the wall temperatures</td></tr>
               </tbody>
             </table>
           </div>
@@ -653,7 +589,7 @@
           <h3>The arcFoam runs</h3>
           <div class="prose">
             <p>The container runs are checked against the same rules over their last 1&nbsp;ms. Every case holds its voltage, peak temperature and peak velocity within 0.75&nbsp;% between the two halves of that window and keeps the anode current at the arc current. Ampère's law misses the 3&nbsp;% rule in every case, by up to 20.4&nbsp;%, in the first rows above the anode and, on the cone, at the corner of the tip; away from them the largest deviation is 2.3&nbsp;% on the flat cathode and 8.9&nbsp;% on the cone.</p>
-            <p>On the medium conical mesh below 300&nbsp;A the logged spot current alternates from step to step, by between 8.1 and 10.6&nbsp;% rms, while the anode current holds: the conductivity of the spot cells alternates, and the imposed current is exact.</p>
+            <p>The runs continued to 9&nbsp;ms miss only Ampère's rule beside the anode and, at 100&nbsp;A, the Joule power's, by 2.8&nbsp;%.</p>
           </div>
         </div>
       </div>
@@ -664,8 +600,8 @@
     <div class="wrap">
       <div class="prose">
         <p class="eyebrow">Problems found and fixed</p>
-        <h2>Thirty-four problems, each with its evidence and fix</h2>
-        <p>The study's report ends with a log of the 34 problems met while the models were built and run, each with its evidence, its fix and the result that shows the fix held.</p>
+        <h2>Fifty problems, each with its evidence and outcome</h2>
+        <p>The study's report ends with a log of the fifty problems met while the models were built and run, each with its evidence, the fix where one was found, and the result.</p>
       </div>
       <div class="cards">
         <div class="card"><div class="k">Results and pictures</div>
@@ -682,7 +618,7 @@
   <section class="section" id="status">
     <div class="wrap">
       <p class="eyebrow">Status</p>
-      <h2>The CFX model is verified; the conical tip is the open question</h2>
+      <h2>A verified CFX model, compared with OpenFOAM</h2>
       <div class="split">
         <div class="prose">
           <h3>Limits</h3>
@@ -691,17 +627,13 @@
             <li>The radiative loss is uncertain by about a factor of 2.</li>
             <li>The measured data are second-hand, from a published replot.</li>
             <li>Case A1 has a flat cathode where the experiment had a cone, and both cases carry the cathode current at a uniform density where Hsu's model spread it with an exponential profile.</li>
-            <li>Within 0.2&nbsp;mm of the conical tip the field of case B1 deviates from Ampère's law by up to 13&nbsp;%, at the corner between the spot and the cone.</li>
-            <li>arcFoam's results on the conical cathode depend on the tip's edge: on the fine mesh and below 200&nbsp;A they differ from CFX's, whose peak temperature and jet converge with the mesh.</li>
-            <li>The jet of the conical cathode depends on the magnetic condition at the cathode's surface: rounding the tip's edge by 0.1&nbsp;mm moves CFX's jet by 6 to 14&nbsp;%.</li>
+            <li>OpenFOAM's results on the conical cathode depend on the tip's edge: with the sharp edge its finest-mesh results differ from CFX's. The radius of the rounded edge in the 5&nbsp;ms run, 0.1&nbsp;mm, is assumed; in that run OpenFOAM's voltage and peak temperature hold steady over the averaging window, but its peak velocity, which comes in short spikes at the edge, does not.</li>
+            <li>OpenFOAM's voltages change by less than 0.5&nbsp;% of their value per millisecond at 9&nbsp;ms (100&nbsp;A at 7&nbsp;ms), but such a rate does not by itself show a steady state.</li>
           </ul>
         </div>
         <div class="prose">
-          <h3>Next</h3>
-          <ol>
-            <li>The planned test: the cathode inside the magnetic solve in both codes, with the field solved through the tungsten and no condition on its surface, first on the conical cathode at 200&nbsp;A (case B1) and at 100&nbsp;A. It is the one test that can settle the sharp edge and arcFoam's overpressure at the tip;</li>
-            <li>this page, updated with its result.</li>
-          </ol>
+          <h3>Open</h3>
+          <p>On the medium mesh the two codes' voltages part with the current, in the arc column, while on the fine mesh at 200&nbsp;A they agree within 1.0&nbsp;%. Runs on the fine mesh at 100 and 300&nbsp;A would show how much of the column's rise with the current belongs to the medium mesh.</p>
         </div>
       </div>
     </div>
@@ -713,11 +645,11 @@
         <p class="eyebrow">Sources and credits</p>
         <h2>Credits</h2>
         <ul class="credits">
-          <li><strong>Simulation.</strong> Ansys CFX 2025&nbsp;R2 for the steady cases. OpenFOAM v1912 (ESI-OpenCFD) with arcFoam v1.6, the arc solver of the author's OpenFOAM guide package, for the transient cases: ten in a container package on cloud machines, and the tests of the conical tip in a local Docker container.</li>
+          <li><strong>Simulation.</strong> Ansys CFX 2025&nbsp;R2 for the steady cases. OpenFOAM v1912 (ESI-OpenCFD) with arcFoam v1.6, the arc solver of the author's OpenFOAM guide package, for the transient cases: ten in a container package on cloud machines, and the later runs in local Docker containers.</li>
           <li><strong>The benchmark.</strong> K.&nbsp;C. Hsu, K. Etemadi and E. Pfender, “Study of the free-burning high-intensity argon arc”, Journal of Applied Physics 54 (1983) 1293&ndash;1301, <a href="https://doi.org/10.1063/1.332195">doi.org/10.1063/1.332195</a>. The measured isotherms as replotted by X. Wang, A. Harrison, Y. Chang and J. Liu, “Pinching arc plasmas by high-frequency alternating longitudinal magnetic field”, Physics of Plasmas 29 (2022) 073506, <a href="https://doi.org/10.1063/5.0083796">doi.org/10.1063/5.0083796</a> (second-hand data, extracted from the figure's vector drawing).</li>
-          <li><strong>Methods.</strong> The boundary conditions of K.&nbsp;C. Hsu and E. Pfender, Plasma Chemistry and Plasma Processing 4 (1984) 219&ndash;234, <a href="https://doi.org/10.1007/bf00566842">doi.org/10.1007/bf00566842</a>; the effect of the electron enthalpy term on the peak temperature, found by J.&nbsp;J. Lowke, R. Morrow and J. Haidar, Journal of Physics D: Applied Physics 30 (1997) 2033&ndash;2042, <a href="https://doi.org/10.1088/0022-3727/30/14/011">doi.org/10.1088/0022-3727/30/14/011</a>; the grid convergence index of I.&nbsp;B. Celik et al., Journal of Fluids Engineering 130 (2008) 078001, <a href="https://doi.org/10.1115/1.2960953">doi.org/10.1115/1.2960953</a>.</li>
+          <li><strong>Methods.</strong> The boundary conditions of K.&nbsp;C. Hsu and E. Pfender, Plasma Chemistry and Plasma Processing 4 (1984) 219&ndash;234, <a href="https://doi.org/10.1007/bf00566842">doi.org/10.1007/bf00566842</a>; the arc and electrode model of J.&nbsp;J. Lowke, R. Morrow and J. Haidar, Journal of Physics D: Applied Physics 30 (1997) 2033&ndash;2042, <a href="https://doi.org/10.1088/0022-3727/30/14/011">doi.org/10.1088/0022-3727/30/14/011</a>; the grid convergence index of I.&nbsp;B. Celik et al., Journal of Fluids Engineering 130 (2008) 078001, <a href="https://doi.org/10.1115/1.2960953">doi.org/10.1115/1.2960953</a>.</li>
           <li><strong>Pictures and videos.</strong> The plots and the video frames are drawn with Python and Matplotlib from the solvers' results, the 3D render in ParaView, and the videos encoded with FFmpeg.</li>
-          <li><strong>Source.</strong> The figures, tables and numbers on this page come from the study's engineering report of 30&nbsp;November&nbsp;2026, “A free-burning argon arc in ANSYS CFX and OpenFOAM: models, comparison and results”, which gives the model, its verification, the comparisons, the problem log and the references.</li>
+          <li><strong>Source.</strong> The figures, tables and numbers on this page come from the study's engineering report of 7&nbsp;December&nbsp;2026, “A free-burning argon arc in ANSYS CFX and OpenFOAM: models, comparison and results”, which gives the model, its verification, the comparisons, the problem log and the references.</li>
           <li><strong>Status.</strong> Simulation results, compared with second-hand measurements.</li>
         </ul>
       </div>
